@@ -134,10 +134,10 @@ body.is-loaded .preloader { transform: translateY(-101%); }
 }
 .hero__name {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(3.6rem, 13vw, 15rem);
-  line-height: .85;
-  padding-inline: clamp(1rem, 7vw, 8rem); letter-spacing: -.035em;
+  font-size: clamp(3rem, 9vw, 9.5rem);
+  line-height: .9; letter-spacing: -.035em;
   display: flex; flex-direction: column;
+  width: fit-content; max-width: 100%; margin-inline: auto;
   pointer-events: none;
 }
 .hero__name .line { display: block; white-space: nowrap; }
@@ -335,7 +335,7 @@ body.steppe main { animation: hue 6s linear infinite; }
   .sec-head { grid-template-columns: auto 1fr; }
   .sec-note { display: none; }
   .hero__scroll { width: 84px; height: 84px; }
-  .hero__name { font-size: 18vw; padding-inline: 4vw; }
+  .hero__name { font-size: 15vw; }
 
   /* Timeline becomes vertical */
   .timeline { height: auto !important; padding: 6rem var(--pad); }

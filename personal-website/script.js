@@ -9,6 +9,19 @@
   const root = document.documentElement;
   const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
 
+  /* ---------- Always start at the top ---------- */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  scrollTo(0, 0);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    const target = document.querySelector(a.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  });
+
   /* ---------- Theme ---------- */
   const saved = localStorage.getItem("theme");
   if (saved) root.dataset.theme = saved;
@@ -406,7 +419,7 @@
   sizeTimeline();
   addEventListener("resize", () => { sizeTimeline(); onScroll(); });
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("load", () => { sizeTimeline(); onScroll(); });
+  addEventListener("load", () => { scrollTo(0, 0); sizeTimeline(); onScroll(); });
   onScroll();
 
   console.log("%cMargulan Murataly", "font: italic 32px serif; color: #ff5a1f");
