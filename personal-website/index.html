@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margulan Murataly — Software Engineer</title>
+  <meta name="description" content="Margulan Murataly — software engineering student at KBTU, Almaty. Selected work, toolkit and path.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0b09'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23ff5a1f' font-family='serif' font-style='italic'%3Em%3C/text%3E%3C/svg%3E">
+</head>
+<body class="is-loading">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__top"><span>(Portfolio)</span><span>Vol. 01</span></div>
+    <div class="preloader__count" id="count">000</div>
+    <div class="preloader__label">Assembling the steppe&hellip;</div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Status bar -->
+  <header class="bar">
+    <a href="#top" class="bar__logo" data-magnetic>M<i>—</i>M</a>
+    <span class="bar__item">ALA <span id="clock">--:--:--</span></span>
+    <span class="bar__item hide-sm">43.2389° N, 76.8897° E</span>
+    <span class="bar__item hide-sm">Read <span id="progress">000</span>%</span>
+    <div class="bar__actions">
+      <button class="bar__btn" id="cmdOpen" data-magnetic aria-label="Open command palette"><kbd>⌘K</kbd></button>
+      <button class="bar__btn" id="themeToggle" data-magnetic aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <!-- Side index -->
+  <nav class="index" aria-label="Sections">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#stack"><span>03</span>Toolkit</a>
+    <a href="#path"><span>04</span>Path</a>
+    <a href="#contact"><span>05</span>Contact</a>
+  </nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero__meta">
+        <span>(Software Engineer)</span>
+        <span>Kazakh-British Technical University</span>
+        <span>Almaty, Kazakhstan</span>
+      </div>
+      <h1 class="hero__name">
+        <span class="line" data-scramble>Margulan</span>
+        <span class="line line--italic" data-scramble>Murataly</span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__lede">I build software that is <em>quietly precise</em> &mdash; and occasionally loud.</p>
+        <a href="#about" class="hero__scroll" data-magnetic>
+          <svg viewBox="0 0 100 100" class="spin"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">scroll to begin • scroll to begin • </textPath></text></svg>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Design-minded engineer</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Clean systems</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Open to internships</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Built in Almaty</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Design-minded engineer</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Clean systems</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Open to internships</span><svg class="orn"><use href="#horn"/></svg>
+        <span>Built in Almaty</span><svg class="orn"><use href="#horn"/></svg>
+      </div>
+    </div>
+
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="section about" id="about">
+      <header class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 data-scramble>About</h2>
+        <span class="sec-note">(who is this)</span>
+      </header>
+      <div class="about__grid">
+        <!-- EDIT: your story. Words light up as the visitor scrolls. -->
+        <p class="about__big" id="aboutText">
+          I'm Margulan &mdash; a software engineering student at Kazakh-British Technical University. I like the place where engineering meets taste: systems that simply work, interfaces that feel obvious, and code a stranger could read on their first day. Lately that means web apps, machine-learning models that actually ship behind an API, and hackathon nights spent building tools for the city I live in.
+        </p>
+        <aside class="about__side reveal">
+          <div class="portrait" id="portrait">
+            <!-- EDIT: replace with <img src="me.jpg" alt="Margulan Murataly"> -->
+            <canvas id="portraitCanvas" aria-hidden="true"></canvas>
+            <span class="portrait__cap">Fig. 1 — The author, rendered as noise</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Based</dt><dd>Almaty, KZ</dd></div>
+            <div><dt>Studying</dt><dd>B.Sc. Software Engineering, KBTU</dd></div>
+            <div><dt>Focus</dt><dd>Web · Machine learning · Backend</dd></div>
+            <div><dt>Currently</dt><dd>Hackathons &amp; first steps in SE research</dd></div>
+            <div><dt>Languages</dt><dd>Kazakh · Russian · English</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 02 WORK ============ -->
+    <section class="section work" id="work">
+      <header class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 data-scramble>Selected Work</h2>
+        <span class="sec-note">(hover to preview)</span>
+      </header>
+      <!-- EDIT: your real projects. data-color sets the preview colour, data-desc the preview text. -->
+      <ul class="projects">
+        <li class="project reveal" data-color="#ff5a1f" data-desc="Órleu Hack 2026. PM2.5 smog forecast for five Kazakh cities, with advice for parents, athletes and at-risk groups, plus the cleanest two-hour window to go outside.">
+          <a href="https://github.com/margulan-murataly/orleu-hack-project" target="_blank" rel="noopener">
+            <span class="project__num">01</span>
+            <span class="project__title">Dem</span>
+            <span class="project__tags">Hackathon · JavaScript · Open-Meteo API</span>
+            <span class="project__year">2026</span>
+          </a>
+        </li>
+        <li class="project reveal" data-color="#3d5afe" data-desc="Movie platform with a Django REST backend (movies, users) and an Angular frontend.">
+          <a href="https://github.com/margulan-murataly/web-dev-uni-project" target="_blank" rel="noopener">
+            <span class="project__num">02</span>
+            <span class="project__title">KinoTap</span>
+            <span class="project__tags">Angular · TypeScript · Django</span>
+            <span class="project__year">2026</span>
+          </a>
+        </li>
+        <li class="project reveal" data-color="#00a676" data-desc="Decision-tree model served through a FastAPI REST API in Docker, plus a scheduled batch pipeline that writes predictions to a database.">
+          <a href="https://github.com/margulan-murataly/sis3-ml" target="_blank" rel="noopener">
+            <span class="project__num">03</span>
+            <span class="project__title">Car Evaluation ML</span>
+            <span class="project__tags">Python · scikit-learn · FastAPI · Docker</span>
+            <span class="project__year">2026</span>
+          </a>
+        </li>
+        <li class="project reveal" data-color="#8e24aa" data-desc="Snake with levels and rising speed, where players and scores are stored in PostgreSQL.">
+          <a href="https://github.com/margulan-murataly/lab10_snake" target="_blank" rel="noopener">
+            <span class="project__num">04</span>
+            <span class="project__title">Snake × Postgres</span>
+            <span class="project__tags">Python · Pygame · PostgreSQL</span>
+            <span class="project__year">2025</span>
+          </a>
+        </li>
+        <li class="project reveal" data-color="#c2185b" data-desc="This website. Generative canvas, zero frameworks, zero templates.">
+          <a href="https://github.com/margulan-murataly/tsis-software-engineering" target="_blank" rel="noopener">
+            <span class="project__num">05</span>
+            <span class="project__title">This Website</span>
+            <span class="project__tags">HTML · CSS · Canvas</span>
+            <span class="project__year">2026</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ 03 STACK ============ -->
+    <section class="section stack" id="stack">
+      <header class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 data-scramble>Toolkit</h2>
+        <span class="sec-note">(a specimen sheet)</span>
+      </header>
+      <!-- EDIT: data-level is 1–5 -->
+      <div class="specimen">
+        <div class="cell reveal" data-level="4"><span class="cell__glyph">Py</span><span class="cell__name">Python</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="4"><span class="cell__glyph">Js</span><span class="cell__name">JavaScript</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Ts</span><span class="cell__name">TypeScript</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">C+</span><span class="cell__name">C++</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Jv</span><span class="cell__name">Java</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Ng</span><span class="cell__name">Angular</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Dj</span><span class="cell__name">Django</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Fa</span><span class="cell__name">FastAPI</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Sk</span><span class="cell__name">scikit-learn</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Pg</span><span class="cell__name">PostgreSQL</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="3"><span class="cell__glyph">Dk</span><span class="cell__name">Docker</span><span class="cell__lvl"></span></div>
+        <div class="cell reveal" data-level="4"><span class="cell__glyph">Gt</span><span class="cell__name">Git</span><span class="cell__lvl"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 PATH (horizontal) ============ -->
+    <section class="timeline" id="path">
+      <div class="timeline__sticky">
+        <header class="sec-head sec-head--abs">
+          <span class="sec-num">04</span>
+          <h2 data-scramble>Path</h2>
+          <span class="sec-note">(keep scrolling →)</span>
+        </header>
+        <!-- EDIT: your milestones -->
+        <div class="timeline__track" id="track">
+          <article class="stop"><span class="stop__year">2023</span><h3>122 / 140 on the UBT</h3><p>Finished school with 122 points on the UBT, the national exam, and won a full-tuition state grant for university.</p></article>
+          <article class="stop"><span class="stop__year">2024</span><h3>Entered KBTU</h3><p>Started a B.Sc. in Software Engineering at Kazakh-British Technical University.</p></article>
+          <article class="stop"><span class="stop__year">2025</span><h3>Foundations</h3><p>C++, Python, Java OOP and databases. Built a Snake game that stores its players and scores in PostgreSQL.</p></article>
+          <article class="stop"><span class="stop__year">2026</span><h3>Órleu Hack</h3><p>Developed Dem with team Terrible Shooters: a smog-aware guide to the cleanest time to go outside in Kazakh cities.</p></article>
+          <article class="stop"><span class="stop__year">Now</span><h3>Into research</h3><p>Taking first steps into student research in software engineering, alongside ML and web projects.</p></article>
+          <article class="stop stop--next"><span class="stop__year">Next</span><h3>Your team?</h3><p>Looking for a place where craft matters. <a href="#contact">Let's talk →</a></p></article>
+        </div>
+        <div class="timeline__bar"><span id="tlProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <header class="sec-head reveal">
+        <span class="sec-num">05</span>
+        <h2 data-scramble>Contact</h2>
+        <span class="sec-note">(say hello)</span>
+      </header>
+      <h3 class="contact__big reveal">Let's build something <em>unusual.</em></h3>
+      <!-- EDIT: your email -->
+      <button class="contact__email reveal" id="copyEmail" data-email="tehmarik@gmail.com" data-magnetic>
+        <span>tehmarik@gmail.com</span><small>click to copy</small>
+      </button>
+      <!-- EDIT: your links -->
+      <ul class="links reveal">
+        <li><a href="https://github.com/margulan-murataly" target="_blank" rel="noopener">GitHub <i>↗</i></a></li>
+        <li><a href="https://www.linkedin.com/in/margulan-murataly-809b12400/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a></li>
+        <li><a href="https://t.me/margulanum" target="_blank" rel="noopener">Telegram <i>↗</i></a></li>
+        <li><a href="mailto:m_murataly@kbtu.kz">KBTU mail <i>↗</i></a></li>
+      </ul>
+      <footer class="foot">
+        <span>© <span id="year">2026</span> Margulan Murataly</span>
+        <span>Hand-built. No templates. No frameworks.</span>
+        <span>Try <kbd>⌘K</kbd> — or ↑↑↓↓←→←→BA</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Command palette -->
+  <div class="cmd" id="cmd" hidden>
+    <div class="cmd__box" role="dialog" aria-label="Command palette">
+      <input class="cmd__input" id="cmdInput" placeholder="Type a command or section…" autocomplete="off">
+      <ul class="cmd__list" id="cmdList"></ul>
+      <div class="cmd__hint"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <div class="preview" id="preview" aria-hidden="true">
+    <div class="preview__inner"><span class="preview__num"></span><p class="preview__desc"></p></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Ornament: koshkar-muiz (ram's horn), a classic Kazakh motif -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="horn" viewBox="0 0 100 60">
+      <path d="M50 58 C50 38 30 34 22 22 C14 10 26 2 34 8 C41 13 36 22 29 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 58 C50 38 70 34 78 22 C86 10 74 2 66 8 C59 13 64 22 71 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
