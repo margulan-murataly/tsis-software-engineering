@@ -62,6 +62,7 @@ kbd { font-family: var(--mono); font-size: .75em; border: 1px solid var(--line);
 }
 .preloader__top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
 .preloader__count { font-family: var(--serif); font-size: clamp(6rem, 28vw, 26rem); line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.preloader__pct { font-style: italic; margin-left: .04em; }
 .preloader__label { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
 body.is-loaded .preloader { transform: translateY(-101%); }
 
@@ -133,8 +134,9 @@ body.is-loaded .preloader { transform: translateY(-101%); }
 }
 .hero__name {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(4.5rem, 18.5vw, 22rem);
-  line-height: .82; letter-spacing: -.035em;
+  font-size: clamp(3.6rem, 13vw, 15rem);
+  line-height: .85;
+  padding-inline: clamp(1rem, 7vw, 8rem); letter-spacing: -.035em;
   display: flex; flex-direction: column;
   pointer-events: none;
 }
@@ -333,7 +335,7 @@ body.steppe main { animation: hue 6s linear infinite; }
   .sec-head { grid-template-columns: auto 1fr; }
   .sec-note { display: none; }
   .hero__scroll { width: 84px; height: 84px; }
-  .hero__name { font-size: 23vw; }
+  .hero__name { font-size: 18vw; padding-inline: 4vw; }
 
   /* Timeline becomes vertical */
   .timeline { height: auto !important; padding: 6rem var(--pad); }
