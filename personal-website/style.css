@@ -333,6 +333,8 @@ body.is-loaded .hero__meta, body.is-loaded .hero__foot { opacity: 1; transform: 
 .links a i { font-style: normal; transition: transform .4s var(--ease-out); }
 .links a:hover { color: var(--accent); padding-left: .6rem; }
 .links a:hover i { transform: translate(4px, -4px); }
+.foot__login { color: var(--accent); transition: opacity .3s; }
+.foot__login:hover { opacity: .7; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 
 /* ---------- Command palette ---------- */

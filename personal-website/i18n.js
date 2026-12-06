@@ -83,6 +83,7 @@ window.I18N = {
     "contact.copy": "click to copy",
     "contact.kbtu": "KBTU mail",
     "foot.made": "Hand-built. No templates. No frameworks.",
+    "foot.login": "Professor login →",
     "foot.try": "Try <kbd>⌘K</kbd> — or ↑↑↓↓←→←→BA",
 
     "cmd.placeholder": "Type a command or section…",
@@ -185,6 +186,7 @@ window.I18N = {
     "contact.copy": "көшіру үшін басыңыз",
     "contact.kbtu": "ҚБТУ поштасы",
     "foot.made": "Қолмен жасалған. Үлгісіз. Фреймворксыз.",
+    "foot.login": "Оқытушыға кіру →",
     "foot.try": "<kbd>⌘K</kbd> басып көріңіз — немесе ↑↑↓↓←→←→BA",
 
     "cmd.placeholder": "Команда немесе бөлім енгізіңіз…",
@@ -287,6 +289,7 @@ window.I18N = {
     "contact.copy": "нажмите, чтобы скопировать",
     "contact.kbtu": "Почта КБТУ",
     "foot.made": "Сделано вручную. Без шаблонов. Без фреймворков.",
+    "foot.login": "Вход для преподавателя →",
     "foot.try": "Нажмите <kbd>⌘K</kbd> — или ↑↑↓↓←→←→BA",
 
     "cmd.placeholder": "Введите команду или раздел…",

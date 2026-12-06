@@ -440,6 +440,7 @@
     { label: t("cmd.theme"), hint: t("cmd.theme.h"), run: toggleTheme },
     { label: t("cmd.copy"), hint: t("cmd.copy.h"), run: copyEmail },
     { label: t("cmd.top"), hint: "↑", run: go("#top") },
+    { label: t("foot.login").replace(" →", ""), hint: "→", run: () => (location.href = "private.html") },
     { label: t("cmd.steppe"), hint: t("cmd.steppe.h"), run: () => toggleSteppe() },
   ];
   let filtered = [], sel = 0;

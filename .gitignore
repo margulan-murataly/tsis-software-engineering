@@ -1,2 +1,4 @@
 .DS_Store
 node_modules/
+# personal data + password: never commit (only the encrypted private-data.js is published)
+personal-website/private-src/
