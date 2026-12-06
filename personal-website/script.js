@@ -69,20 +69,13 @@
     onScroll();
   };
 
-  /* Flags for the cartoon pop */
+  /* Flags (standard designs, in flags/) */
   const FLAGS = {
-    en: `<svg viewBox="0 0 60 30"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>`,
-    ru: `<svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>`,
-    kk: (() => {
-      let rays = "";
-      for (let i = 0; i < 32; i++) rays += `<polygon points="300,48 305.5,76 294.5,76" transform="rotate(${(i * 360) / 32} 300 128)"/>`;
-      let orn = "";
-      for (let i = 0; i < 6; i++) orn += `<use href="#horn" x="14" y="${16 + i * 46}" width="52" height="32"/>`;
-      return `<svg viewBox="0 0 600 300"><rect width="600" height="300" fill="#00AFCA"/>
-        <g fill="#FEC50C" stroke="#FEC50C" color="#FEC50C">${orn}${rays}<circle cx="300" cy="128" r="44"/>
-        <path d="M300 214 C268 196 226 190 176 200 C222 208 252 218 270 232 C238 226 210 228 192 238 C236 240 268 246 300 254 C332 246 364 240 408 238 C390 228 362 226 330 232 C348 218 378 208 424 200 C374 190 332 196 300 214Z"/></g></svg>`;
-    })(),
+    en: { src: "flags/gb.svg", ratio: 2 },
+    kk: { src: "flags/kz.svg", ratio: 2 },
+    ru: { src: "flags/ru.svg", ratio: 1.5 },
   };
+  Object.values(FLAGS).forEach((f) => { const img = new Image(); img.src = f.src; }); // preload
 
   let switching = false;
   const setLang = (next) => {
@@ -91,7 +84,10 @@
     if (reduce) { lang = next; applyLang(); return; }
     switching = true;
     const pop = $("#flagPop");
-    $("#flagCard").innerHTML = FLAGS[next];
+    const f = FLAGS[next], card = $("#flagCard");
+    card.innerHTML = `<img src="${f.src}" alt="">`;
+    // fill almost the whole screen, keeping the flag's real proportions
+    card.style.width = `${Math.min(innerWidth * 0.92, innerHeight * 0.86 * f.ratio)}px`;
     pop.classList.remove("is-on");
     void pop.offsetWidth; // restart the animation
     pop.classList.add("is-on");
@@ -103,8 +99,8 @@
         const r = h.getBoundingClientRect();
         if (r.bottom > 0 && r.top < innerHeight) scramble(h, 600);
       });
-    }, 620);
-    setTimeout(() => { pop.classList.remove("is-on"); switching = false; }, 1650);
+    }, 760);
+    setTimeout(() => { pop.classList.remove("is-on"); switching = false; }, 1850);
   };
   $$(".lang__btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
