@@ -291,7 +291,7 @@
   const field = (() => {
     const cv = $("#field");
     const ctx = cv.getContext("2d");
-    let w, h, dpr, parts = [], bg, fg, accent, t = 0;
+    let w, h, dpr, parts = [], bg, fg, accent, t = 0, rect = { left: 0, top: 0 };
     const api = { visible: true };
 
     const hexToRgb = (hex) => {
@@ -328,7 +328,6 @@
       let a = Math.sin(x * 0.0018 + t * 0.6) + Math.cos(y * 0.0023 - t * 0.4) + Math.sin((x + y) * 0.001 + t * 0.3);
       a *= Math.PI;
       if (mouse.active) {
-        const rect = cv.getBoundingClientRect();
         const dx = x - (mouse.x - rect.left), dy = y - (mouse.y - rect.top);
         const d2 = dx * dx + dy * dy;
         const R = 260;
@@ -344,6 +343,7 @@
     const frame = () => {
       if (api.visible) {
         t += 0.004;
+        if (mouse.active) rect = cv.getBoundingClientRect(); // one layout read per frame
         ctx.fillStyle = `rgba(${bg},0.07)`;
         ctx.fillRect(0, 0, w, h);
         ctx.lineWidth = 1;
