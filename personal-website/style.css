@@ -134,7 +134,7 @@ body.is-loaded .preloader { transform: translateY(-101%); }
 }
 .hero__name {
   font-family: "Cormorant Garamond", var(--serif); font-weight: 500;
-  font-size: clamp(3rem, 9vw, 9.5rem);
+  font-size: clamp(3.4rem, 11vw, 12rem);
   line-height: .9; letter-spacing: -.02em;
   display: flex; flex-direction: column; gap: .22em;
   width: fit-content; max-width: 100%; margin-inline: auto;
@@ -335,7 +335,7 @@ body.steppe main { animation: hue 6s linear infinite; }
   .sec-head { grid-template-columns: auto 1fr; }
   .sec-note { display: none; }
   .hero__scroll { width: 84px; height: 84px; }
-  .hero__name { font-size: 15vw; }
+  .hero__name { font-size: 17vw; }
 
   /* Timeline becomes vertical */
   .timeline { height: auto !important; padding: 6rem var(--pad); }
