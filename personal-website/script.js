@@ -43,13 +43,80 @@
     toastT = setTimeout(() => t.classList.remove("is-on"), 2200);
   };
 
+  /* ---------- Language (EN / KK / RU) ---------- */
+  const LANGS = ["en", "kk", "ru"];
+  const savedLang = localStorage.getItem("lang");
+  let lang = LANGS.includes(savedLang) ? savedLang : "en";
+  const t = (k) => (window.I18N[lang] && window.I18N[lang][k]) ?? window.I18N.en[k] ?? k;
+
+  const applyLang = () => {
+    root.lang = lang;
+    document.title = t("meta.title");
+    $$("[data-i18n]").forEach((el) => {
+      const v = t(el.dataset.i18n);
+      if (el.hasAttribute("data-scramble")) {
+        el._scr = (el._scr || 0) + 1; // cancel any running scramble
+        el.dataset.text = v;
+        el.textContent = v;
+      } else el.innerHTML = v;
+    });
+    $$("[data-i18n-desc]").forEach((el) => (el.dataset.desc = t(el.dataset.i18nDesc)));
+    $$("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+    $$(".lang__btn").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === lang));
+    splitAbout();
+    if (!cmd.hidden) render();
+    sizeTimeline();
+    onScroll();
+  };
+
+  /* Flags for the cartoon pop */
+  const FLAGS = {
+    en: `<svg viewBox="0 0 60 30"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>`,
+    ru: `<svg viewBox="0 0 9 6"><rect width="9" height="2" fill="#fff"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>`,
+    kk: (() => {
+      let rays = "";
+      for (let i = 0; i < 32; i++) rays += `<polygon points="300,48 305.5,76 294.5,76" transform="rotate(${(i * 360) / 32} 300 128)"/>`;
+      let orn = "";
+      for (let i = 0; i < 6; i++) orn += `<use href="#horn" x="14" y="${16 + i * 46}" width="52" height="32"/>`;
+      return `<svg viewBox="0 0 600 300"><rect width="600" height="300" fill="#00AFCA"/>
+        <g fill="#FEC50C" stroke="#FEC50C" color="#FEC50C">${orn}${rays}<circle cx="300" cy="128" r="44"/>
+        <path d="M300 214 C268 196 226 190 176 200 C222 208 252 218 270 232 C238 226 210 228 192 238 C236 240 268 246 300 254 C332 246 364 240 408 238 C390 228 362 226 330 232 C348 218 378 208 424 200 C374 190 332 196 300 214Z"/></g></svg>`;
+    })(),
+  };
+
+  let switching = false;
+  const setLang = (next) => {
+    if (next === lang || switching || !LANGS.includes(next)) return;
+    localStorage.setItem("lang", next);
+    if (reduce) { lang = next; applyLang(); return; }
+    switching = true;
+    const pop = $("#flagPop");
+    $("#flagCard").innerHTML = FLAGS[next];
+    pop.classList.remove("is-on");
+    void pop.offsetWidth; // restart the animation
+    pop.classList.add("is-on");
+    // swap the text while the flag covers the screen centre
+    setTimeout(() => {
+      lang = next;
+      applyLang();
+      $$(".sec-head h2[data-scramble]").forEach((h) => {
+        const r = h.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) scramble(h, 600);
+      });
+    }, 620);
+    setTimeout(() => { pop.classList.remove("is-on"); switching = false; }, 1650);
+  };
+  $$(".lang__btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
   /* ---------- Text scramble ---------- */
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#%&*+=<>/ӘҒҚҢӨҰҮІ";
   const scramble = (el, duration = 1000) => {
     if (reduce) return;
     const final = el.dataset.text || (el.dataset.text = el.textContent);
+    const id = (el._scr = (el._scr || 0) + 1);
     const start = performance.now();
     const tick = (now) => {
+      if (el._scr !== id) return;
       const p = Math.min((now - start) / duration, 1);
       const reveal = Math.floor(p * final.length);
       let out = "";
@@ -142,8 +209,12 @@
 
   /* ---------- About: words light up while scrolling ---------- */
   const about = $("#aboutText");
-  about.innerHTML = about.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span> `).join("");
-  const words = $$(".w", about);
+  let words = [];
+  function splitAbout() {
+    about.innerHTML = about.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span> `).join("");
+    words = $$(".w", about);
+  }
+  splitAbout();
 
   /* ---------- Skill level dots ---------- */
   $$(".cell").forEach((c) => {
@@ -179,18 +250,18 @@
   const track = $("#track");
   const tlBar = $("#tlProgress");
   const isWide = () => innerWidth > 860;
-  const sizeTimeline = () => {
+  function sizeTimeline() {
     if (!isWide()) { tl.style.height = ""; return; }
     const dist = track.scrollWidth - innerWidth;
     tl.style.height = `${dist + innerHeight}px`;
-  };
+  }
 
   /* ---------- Scroll handler ---------- */
   const progress = $("#progress");
   const index = $(".index");
   const navLinks = $$(".index a");
   const sections = navLinks.map((a) => $(a.getAttribute("href")));
-  const onScroll = () => {
+  function onScroll() {
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.textContent = String(Math.round((y / max) * 100)).padStart(3, "0");
@@ -218,7 +289,7 @@
     }
 
     field.visible = y < innerHeight * 1.1;
-  };
+  }
 
   /* ---------- Hero flow field ---------- */
   const field = (() => {
@@ -353,7 +424,7 @@
   /* ---------- Copy email ---------- */
   const copyEmail = async () => {
     const email = $("#copyEmail").dataset.email;
-    try { await navigator.clipboard.writeText(email); toast("Email copied — talk soon"); }
+    try { await navigator.clipboard.writeText(email); toast(t("toast.copied")); }
     catch { location.href = `mailto:${email}`; }
   };
   $("#copyEmail").addEventListener("click", copyEmail);
@@ -361,26 +432,29 @@
   /* ---------- Command palette ---------- */
   const cmd = $("#cmd"), cmdInput = $("#cmdInput"), cmdList = $("#cmdList");
   const go = (id) => () => $(id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  const commands = [
-    { label: "Go to About", hint: "01", run: go("#about") },
-    { label: "Go to Selected Work", hint: "02", run: go("#work") },
-    { label: "Go to Toolkit", hint: "03", run: go("#stack") },
-    { label: "Go to Path", hint: "04", run: go("#path") },
-    { label: "Go to Contact", hint: "05", run: go("#contact") },
-    { label: "Toggle theme", hint: "night / paper", run: toggleTheme },
-    { label: "Copy email", hint: "clipboard", run: copyEmail },
-    { label: "Back to top", hint: "↑", run: go("#top") },
-    { label: "Steppe mode", hint: "secret", run: () => toggleSteppe() },
+  const commands = () => [
+    { label: `${t("cmd.go")} ${t("about.title")}`, hint: "01", run: go("#about") },
+    { label: `${t("cmd.go")} ${t("work.title")}`, hint: "02", run: go("#work") },
+    { label: `${t("cmd.go")} ${t("stack.title")}`, hint: "03", run: go("#stack") },
+    { label: `${t("cmd.go")} ${t("path.title")}`, hint: "04", run: go("#path") },
+    { label: `${t("cmd.go")} ${t("contact.title")}`, hint: "05", run: go("#contact") },
+    { label: "English", hint: t("cmd.lang.h"), run: () => setLang("en") },
+    { label: "Қазақша", hint: t("cmd.lang.h"), run: () => setLang("kk") },
+    { label: "Русский", hint: t("cmd.lang.h"), run: () => setLang("ru") },
+    { label: t("cmd.theme"), hint: t("cmd.theme.h"), run: toggleTheme },
+    { label: t("cmd.copy"), hint: t("cmd.copy.h"), run: copyEmail },
+    { label: t("cmd.top"), hint: "↑", run: go("#top") },
+    { label: t("cmd.steppe"), hint: t("cmd.steppe.h"), run: () => toggleSteppe() },
   ];
-  let filtered = commands, sel = 0;
-  const render = () => {
+  let filtered = [], sel = 0;
+  function render() {
     const q = cmdInput.value.toLowerCase();
-    filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
+    filtered = commands().filter((c) => c.label.toLowerCase().includes(q));
     sel = Math.min(sel, Math.max(filtered.length - 1, 0));
     cmdList.innerHTML = filtered.length
       ? filtered.map((c, i) => `<li class="${i === sel ? "sel" : ""}" data-i="${i}">${c.label}<small>${c.hint}</small></li>`).join("")
-      : `<li>Nothing found<small>try “work”</small></li>`;
-  };
+      : `<li>${t("cmd.none")}<small>${t("cmd.none.h")}</small></li>`;
+  }
   const openCmd = () => { cmd.hidden = false; cmdInput.value = ""; sel = 0; render(); cmdInput.focus(); };
   const closeCmd = () => { cmd.hidden = true; };
   const runSel = () => { const c = filtered[sel]; if (c) { closeCmd(); c.run(); } };
@@ -396,7 +470,7 @@
   /* ---------- Easter egg: Konami code ---------- */
   const toggleSteppe = () => {
     const on = document.body.classList.toggle("steppe");
-    toast(on ? "You found the steppe ✦" : "Back to earth");
+    toast(on ? t("toast.steppe") : t("toast.earth"));
   };
   const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let kIdx = 0;
@@ -416,6 +490,7 @@
   });
 
   /* ---------- Init ---------- */
+  applyLang();
   sizeTimeline();
   addEventListener("resize", () => { sizeTimeline(); onScroll(); });
   addEventListener("scroll", onScroll, { passive: true });
