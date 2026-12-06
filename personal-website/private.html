@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
-  <link rel="stylesheet" href="private.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="private.css?v=13">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0b09'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23ff5a1f' font-family='serif' font-style='italic'%3Em%3C/text%3E%3C/svg%3E">
 </head>
 <body class="is-loaded private">
@@ -36,10 +36,11 @@
       <p class="gate__text" data-p="text">This page is for professors. Enter the password you were given.</p>
       <form class="gate__form" id="gateForm" autocomplete="on">
         <input type="text" name="username" value="professor" autocomplete="username" hidden>
+        <label for="pw" class="sr-only" data-p="ph">Password</label>
         <input type="password" id="pw" name="password" autocomplete="current-password" required data-pp="ph" placeholder="Password">
         <button type="submit" id="enter" data-p="enter">Enter →</button>
       </form>
-      <p class="gate__err" id="err" hidden></p>
+      <p class="gate__err" id="err" role="alert" hidden></p>
       <a href="index.html" class="gate__back" data-p="back">← Back to site</a>
     </section>
 
@@ -48,6 +49,6 @@
   </main>
 
   <script src="private-data.js?v=13"></script>
-  <script src="private.js?v=14"></script>
+  <script src="private.js?v=15"></script>
 </body>
 </html>

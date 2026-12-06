@@ -152,6 +152,10 @@
     }
   });
 
+  // Leaving the page (link, back button, closing the tab) logs out, so the
+  // back/forward cache can't bring the decrypted profile back.
+  addEventListener("pagehide", () => { if (profile) logout(); });
+
   applyLang();
   $("#pw").focus();
 })();
