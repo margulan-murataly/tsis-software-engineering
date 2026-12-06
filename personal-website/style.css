@@ -133,10 +133,10 @@ body.is-loaded .preloader { transform: translateY(-101%); }
   font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
 }
 .hero__name {
-  font-family: var(--serif); font-weight: 400;
+  font-family: "Cormorant Garamond", var(--serif); font-weight: 500;
   font-size: clamp(3rem, 9vw, 9.5rem);
-  line-height: .9; letter-spacing: -.035em;
-  display: flex; flex-direction: column;
+  line-height: .9; letter-spacing: -.02em;
+  display: flex; flex-direction: column; gap: .22em;
   width: fit-content; max-width: 100%; margin-inline: auto;
   pointer-events: none;
 }
